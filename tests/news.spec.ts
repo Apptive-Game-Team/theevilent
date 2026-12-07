@@ -29,7 +29,7 @@ test('the news page follows the language switch', async ({ page }, testInfo) => 
   await page.getByRole('button', { name: 'English', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'News' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'v1.9.0 Update' })).toBeVisible();
-  await expect(page.getByText('Fire Spirit can spray flames', { exact: false })).toBeVisible();
+  await expect(page.getByText('Battle animations have been reworked', { exact: false })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('screenshot_news_en.png'), fullPage: true });
 });
 
