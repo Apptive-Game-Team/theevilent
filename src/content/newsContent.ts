@@ -36,6 +36,32 @@ export const newsAnchorId = (version: string) => version.replace(/\./g, '-');
 
 export const newsReleases: NewsRelease[] = [
   {
+    version: 'v1.9.0',
+    date: '2026-12-07',
+    ko: {
+      title: 'v1.9.0 업데이트',
+      items: [
+        '불의 정령이 더 멀리 있는 지상 적에게 불을 뿜어요. 공격 사거리가 1.5에서 3.75로 늘었어요.',
+        '불의 정령이 걸을 때와 불을 뿜을 때 자세가 달라져요.',
+        '보상 상자를 열 때 새 모션이 나오고, 개봉 연출을 건너뛰는 동작도 고쳤어요.',
+      ],
+    },
+    en: {
+      title: 'v1.9.0 Update',
+      items: [
+        'Fire Spirit can spray flames at ground enemies from farther away. Its attack range increased from 1.5 to 3.75.',
+        'Fire Spirit has distinct animations for walking and breathing fire.',
+        'Reward chests have a new opening animation, and skipping it now works correctly.',
+      ],
+    },
+    images: [{
+      src: '/news/v1.9.0/fire-spirit.webp',
+      width: 960,
+      height: 540,
+      alt: { ko: '입을 벌리고 불을 뿜는 자세의 불의 정령', en: 'Fire Spirit opening its jaws to breathe fire' },
+    }],
+  },
+  {
     version: 'v1.7.1',
     date: '2026-11-09',
     ko: {
