@@ -36,6 +36,34 @@ export const newsAnchorId = (version: string) => version.replace(/\./g, '-');
 
 export const newsReleases: NewsRelease[] = [
   {
+    version: 'v1.9.0',
+    date: '2026-12-07',
+    ko: {
+      title: 'v1.9.0 업데이트',
+      items: [
+        '전투 전반의 애니메이션을 새로 다듬었어요. 마법사가 지팡이를 겨눴다가 거두고, 비전 보병은 두 발을 번갈아 디디며 칼날을 휘둘러요.',
+        '주문마다 움직임도 달라요. 토네이도는 소용돌이치고, 물 폭발은 물기둥이 솟구치고, 돌 폭발은 크고 작은 파편을 흩뿌려요.',
+        '불의 정령이 더 멀리 있는 지상 적에게 불을 뿜어요. 공격 사거리가 1.5에서 3.75로 늘었어요.',
+        '보상 상자를 열 때 새 모션이 나오고, 개봉 연출을 건너뛰는 동작도 고쳤어요.',
+      ],
+    },
+    en: {
+      title: 'v1.9.0 Update',
+      items: [
+        'Battle animations have been reworked across the game. Casters aim and draw back their staves, and Arcane Infantry steps into battle and swings its blades.',
+        'Spells move in distinct ways. Tornado spins, geysers surge upward, and stone blasts scatter fragments of different sizes.',
+        'Fire Spirit can spray flames at ground enemies from farther away. Its attack range increased from 1.5 to 3.75.',
+        'Reward chests have a new opening animation, and skipping it now works correctly.',
+      ],
+    },
+    images: [{
+      src: '/news/v1.9.0/battle-animations.webp',
+      width: 960,
+      height: 540,
+      alt: { ko: '왼쪽부터 비전 보병의 보행, 불의 정령의 공격, 솟아오르는 물기둥', en: 'Arcane Infantry walking, Fire Spirit attacking, and a rising geyser' },
+    }],
+  },
+  {
     version: 'v1.7.1',
     date: '2026-11-09',
     ko: {
