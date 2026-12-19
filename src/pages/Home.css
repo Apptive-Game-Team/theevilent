@@ -97,6 +97,79 @@
   font-size: 32px;
 }
 
+.home-trailer-button {
+  width: 100%;
+  max-width: 358px;
+  min-height: 56px;
+  background: var(--color-ground);
+  color: var(--color-on-ground);
+  font-size: 22px;
+}
+
+.home-trailer-button svg,
+.home-trailer-button span {
+  color: var(--color-highlight);
+}
+
+.home-trailer-button span {
+  font-size: 18px;
+}
+
+.home-trailer {
+  margin: auto;
+  padding: 0;
+  width: min(1120px, 96vw, calc((100dvh - 76px) * 16 / 9));
+  max-width: 96vw;
+  max-height: 100dvh;
+  background: var(--color-ground-deep);
+  color: var(--color-on-ground);
+  border: var(--border-flat);
+  border-radius: var(--radius-control);
+}
+
+.home-trailer::backdrop {
+  background: rgba(var(--color-ink-rgb), 0.88);
+}
+
+html:has(.home-trailer[open]) {
+  overflow: hidden;
+}
+
+.home-trailer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 4px 18px;
+}
+
+.home-trailer-bar a {
+  color: var(--color-on-ground-soft);
+  text-decoration: underline;
+}
+
+.home-trailer-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--color-tile);
+  color: var(--color-on-ground);
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.home-trailer-bar :is(a, button):hover {
+  color: var(--color-highlight);
+}
+
+.home-trailer video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
 .home-hero-stores {
   display: flex;
   gap: 12px;
@@ -174,6 +247,12 @@
     max-width: 460px;
     height: 92px;
     font-size: 44px;
+  }
+
+  .home-trailer-button {
+    max-width: 460px;
+    min-height: 62px;
+    font-size: 26px;
   }
 
   .home-hero-stores {

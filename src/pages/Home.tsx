@@ -1,4 +1,5 @@
 import React from 'react';
+import { Play, X } from 'lucide-react';
 import { getMagicName, magicConcepts } from '../content/magicConcepts';
 import { platformLinks } from '../content/siteContent';
 import type { TabId } from '../content/siteContent';
@@ -79,6 +80,10 @@ const magicAlt = (bean: string, language: Language) => {
 const copy = {
   ko: {
     play: '지금 플레이!',
+    trailer: '트레일러 보기',
+    close: '트레일러 닫기',
+    video: '아케인 캐스터즈 마법 조합 트레일러',
+    download: '영상 다운로드',
     googlePlay: 'Google Play',
     itchIo: 'itch.io',
     howTo: '플레이 방법',
@@ -87,6 +92,10 @@ const copy = {
   },
   en: {
     play: 'Play Now!',
+    trailer: 'Watch Trailer',
+    close: 'Close trailer',
+    video: 'Arcane Casters spell combos (Korean with English subtitles)',
+    download: 'Download video',
     googlePlay: 'Google Play',
     itchIo: 'itch.io',
     howTo: 'How to Play',
@@ -99,6 +108,18 @@ export const Home: React.FC<HomeProps> = ({ navigateToTab }) => {
   const t = useCopy(copy);
   const { language } = useLanguage();
   const [googlePlay, itchIo] = platformLinks;
+  const trailer = React.useRef<HTMLDialogElement>(null);
+  const player = React.useRef<HTMLVideoElement>(null);
+  const trailerUrl = '/gameplay/combos-ko.mp4';
+
+  const playTrailer = () => {
+    const video = player.current;
+    if (!video) return;
+    trailer.current?.showModal();
+    video.src = trailerUrl;
+    // The native play button remains available if the browser blocks playback.
+    void video.play().catch(() => {});
+  };
 
   const openMagic = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -131,6 +152,11 @@ export const Home: React.FC<HomeProps> = ({ navigateToTab }) => {
             >
               {t.play}
             </a>
+            <button type="button" className="flat-btn home-trailer-button" aria-haspopup="dialog" onClick={playTrailer}>
+              <Play aria-hidden="true" fill="currentColor" size={22} />
+              {t.trailer}
+              <span>0:36</span>
+            </button>
             <div className="home-hero-stores">
               <a href={googlePlay.href} target="_blank" rel="noopener noreferrer" className="flat-btn">
                 {t.googlePlay}
@@ -142,6 +168,32 @@ export const Home: React.FC<HomeProps> = ({ navigateToTab }) => {
           </div>
         </div>
       </section>
+
+      <dialog
+        className="home-trailer"
+        ref={trailer}
+        aria-label={t.video}
+        onClose={() => {
+          const video = player.current;
+          if (!video) return;
+          video.pause();
+          video.removeAttribute('src');
+          video.load();
+        }}
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div className="home-trailer-bar">
+          <a href={trailerUrl} download>{t.download}</a>
+          <button type="button" aria-label={t.close} onClick={() => trailer.current?.close()}>
+            <X aria-hidden="true" />
+          </button>
+        </div>
+        <video ref={player} aria-label={t.video} controls playsInline preload="none" width="1920" height="1080">
+          {language === 'en' && <track kind="subtitles" src="/gameplay/combos-en.vtt" srcLang="en" label="English" default />}
+        </video>
+      </dialog>
 
       {/* How to play: three steps, a tile and a line each. */}
       <section className="home-howto">
