@@ -120,8 +120,20 @@
       "destination": "/arcane-casters/comic/8/ko.html"
     },
     {
+      "source": "/:page(team|privacy|terms)",
+      "destination": "/:page.html"
+    },
+    {
+      "source": "/arcane-casters/:page(news|magic)",
+      "destination": "/arcane-casters/:page.html"
+    },
+    {
+      "source": "/arcane-casters/magic/:bean",
+      "destination": "/arcane-casters/magic/:bean.html"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     }
   ]
 }
