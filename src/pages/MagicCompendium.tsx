@@ -21,6 +21,7 @@ import { magicAccessoryArtwork, magicArtwork, magicRelatedArtwork } from '../con
 import { summonConcepts } from '../content/summonConcepts';
 import { aiArtworkNotice } from '../content/siteContent';
 import { useCopy, useLanguage, type Language } from '../i18n/language';
+import { syncPageHead } from '../publicPages';
 import { getRouteFromPathname, getTabPath } from '../routing';
 import './MagicCompendium.css';
 
@@ -110,6 +111,7 @@ const writeLocation = (path: string, mode: 'push' | 'replace') => {
   if (path === getLocationSnapshot()) return;
   if (mode === 'push') window.history.pushState(null, '', path);
   else window.history.replaceState(null, '', path);
+  syncPageHead();
   window.dispatchEvent(new Event(LOCATION_EVENT));
 };
 
@@ -335,14 +337,14 @@ const MagicDetail: React.FC<{
 const isPlainClick = (event: React.MouseEvent) =>
   event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 
-const MagicCompendium: React.FC<MagicCompendiumProps> = () => {
+const MagicCompendium: React.FC<MagicCompendiumProps> = ({ slug }) => {
   const { language } = useLanguage();
   const t = useCopy(copy);
   const detailRef = useRef<HTMLElement>(null);
   const scrollToDetail = useRef(false);
 
-  const location = useSyncExternalStore(subscribeLocation, getLocationSnapshot);
-  const url = new URL(location, window.location.origin);
+  const location = useSyncExternalStore(subscribeLocation, getLocationSnapshot, () => getTabPath('magic', slug));
+  const url = new URL(location, 'https://theevilent.com');
   const selected = findMagic(getRouteFromPathname(url.pathname).slug);
   const elementParam = url.searchParams.get('element');
   const familyParam = url.searchParams.get('family');

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import type { TabId } from './content/siteContent';
+import { syncPageHead } from './publicPages';
 import Home from './pages/Home';
 import Team from './pages/Team';
 import MagicCompendium from './pages/MagicCompendium';
@@ -16,9 +17,10 @@ import { comicListPath } from './content/comic';
 import { useLanguage } from './i18n/language';
 import { getLegacyPathFromHash, getRedirectPath, getRouteFromPathname, getTabPath } from './routing';
 
-function App() {
+function App({ initialPath }: { initialPath?: string }) {
   const { language } = useLanguage();
   const [route, setRoute] = useState(() => {
+    if (initialPath) return getRouteFromPathname(initialPath);
     const legacyPath = getLegacyPathFromHash(window.location.hash)
       ?? getRedirectPath(window.location.pathname);
     if (legacyPath) window.history.replaceState(null, '', legacyPath);
@@ -39,8 +41,17 @@ function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (route.tab !== 'comic') syncPageHead();
+  }, [route]);
+
   const navigateToTab = (tabId: TabId) => {
     const nextPath = tabId === 'comic' ? comicListPath(language) : getTabPath(tabId);
+    // 만화 전용 noindex와 공유 메타데이터는 해당 HTML 문서에서만 적용한다.
+    if (tabId === 'comic' || route.tab === 'comic') {
+      window.location.assign(nextPath);
+      return;
+    }
     setRoute(getRouteFromPathname(nextPath));
 
     if (`${window.location.pathname}${window.location.search}` !== nextPath) {

@@ -9,6 +9,8 @@ on:
       - '.github/workflows/web-image.yml'
       - 'vercel.json'
       - 'scripts/build-comic-pages.mjs'
+      - 'scripts/build-public-pages.mjs'
+      - 'src/prerender.tsx'
 permissions:
   contents: read
 concurrency:
