@@ -1,88 +1,45 @@
-# React + TypeScript + Vite
+# ArcaneCasters Website
 
-## Vercel
+![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-The project includes a deterministic Vercel build configuration in
-`vercel.json`.
+**ArcaneCasters**의 플레이 방법, 마법 도감, 소식과 만화를 제공하는 [공식 웹사이트](https://theevilent.com/)
 
-- Framework: Vite
-- Install: `npm ci`
-- Build: `npm run build`
-- Output: `dist`
-- Routing: all application paths fall back to `index.html`
+[전체 프로젝트](https://github.com/Apptive-Game-Team/ArcaneCasters) · [게임 플레이](https://theevilent.itch.io/arcane-casters) · [아키텍처](#시스템-아키텍처) · [핵심 설계](#핵심-설계) · [시작하기](#시작하기) · [테스트](#테스트)
 
-Connect `Apptive-Game-Team/theevilent` in Vercel and use the repository root as
-the project root. Pull requests create Preview deployments and updates to
-`main` create Production deployments through Vercel Git integration.
+## 시스템 아키텍처
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![공식 웹사이트에서 itch.io를 통해 Unity 클라이언트로 이어지는 플레이 경로](docs/architecture/website-system.svg)
 
-Currently, two official plugins are available:
+- **[홈](src/pages/Home.tsx)** — 플레이 방법과 전투 화면 소개, itch.io에서 게임 시작
+- **[마법 도감](src/pages/MagicCompendium.tsx)** — 마법별 상세 정보 확인과 개별 링크 공유
+- **[소식](src/pages/News.tsx)과 [만화](src/pages/ComicLibrary.tsx)** — 업데이트 내역 확인과 회차별 만화 열람
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 핵심 설계
 
-## React Compiler
+- **[다국어](src/i18n/LanguageProvider.tsx)** — 페이지를 이동해도 한국어·영어 선택 유지
+- **[정적 페이지](scripts/build-public-pages.mjs)** — 빌드 시 공개 페이지별 HTML과 사이트맵 생성
+- **[Vercel 라우팅](vercel.json)** — 마법과 만화 상세 주소는 해당 HTML로 연결, 계정과 랭킹은 `spa.html`에서 처리
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 시작하기
 
-## Expanding the ESLint configuration
+- **개발 환경** — Node.js 20.19 이상(20.x) 또는 22.12 이상, npm
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 테스트
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run lint
+npm run build
+npm run preview
 ```
+
+- **빌드 확인** — [Vercel 설정](vercel.json)에 지정한 저장소 루트에서 빌드 후 `dist` 출력 확인
+- **화면 확인** — 마법 상세 주소로 직접 접속한 뒤 언어 전환과 새로고침 확인
+
+---
+
+**ArcaneCasters** · [Overview](https://github.com/Apptive-Game-Team/ArcaneCasters) · [Client](https://github.com/Apptive-Game-Team/ArcaneCastersClient) · [Game](https://github.com/Apptive-Game-Team/ArcaneCastersGameRust) · [Lobby](https://github.com/Apptive-Game-Team/ArcaneCastersLobby) · [Account](https://github.com/Apptive-Game-Team/AccountServer) · [Admin](https://github.com/Apptive-Game-Team/ArcaneCastersAdmin) · **Website** · [Database](https://github.com/Apptive-Game-Team/ArcaneCastersDatabase)
