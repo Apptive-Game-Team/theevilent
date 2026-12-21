@@ -36,6 +36,36 @@ export const newsAnchorId = (version: string) => version.replace(/\./g, '-');
 
 export const newsReleases: NewsRelease[] = [
   {
+    version: 'v1.10.0',
+    date: '2026-12-21',
+    ko: {
+      title: 'v1.10.0 업데이트',
+      items: [
+        '과생장을 쓰면 범위 안의 아군 씨앗 정령이 묘목 골렘으로 자라요. 묘목 골렘에게 한 번 더 쓰면 나무 골렘이 돼요.',
+        '새로 등장한 묘목 골렘은 지상 적과 싸우며 스스로 체력을 회복해요.',
+        '마나 샘의 소환 비용은 마나 55, 체력은 300, 지속 시간은 25초로 바뀌었어요.',
+        '바다뱀이 공격하는 동안 물줄기가 끊겨 보이던 문제를 고쳤어요.',
+      ],
+    },
+    en: {
+      title: 'v1.10.0 Update',
+      items: [
+        'Overgrowth turns allied Seed Spirits in its area into Sapling Golems. Cast it again on a Sapling Golem to grow a Tree Golem.',
+        'The new Sapling Golem fights ground enemies and heals itself.',
+        'Mana Well now costs 55 mana, has 300 HP, and lasts 25 seconds.',
+        'Fixed a visual break in the stream of water during Sea Serpent attacks.',
+      ],
+    },
+    images: [
+      {
+        src: '/news/v1.10.0/sapling-golem.webp',
+        width: 576,
+        height: 576,
+        alt: { ko: '묘목 골렘', en: 'Sapling Golem' },
+      },
+    ],
+  },
+  {
     version: 'v1.9.0',
     date: '2026-12-07',
     ko: {
