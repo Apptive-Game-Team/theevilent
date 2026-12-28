@@ -6,6 +6,7 @@ test('direct entry to /arcane-casters/news lists every release, newest first', a
   await expect(page.getByRole('heading', { level: 1, name: '소식' })).toBeVisible();
   const titles = page.getByRole('heading', { level: 2 });
   await expect(titles).toHaveText([
+    'v1.11.0 업데이트',
     'v1.10.0 업데이트',
     'v1.9.0 업데이트',
     'v1.8.0 업데이트',
@@ -30,7 +31,7 @@ test('the news page follows the language switch', async ({ page }, testInfo) => 
 
   await page.getByRole('button', { name: 'English', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'News' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'v1.10.0 Update' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'v1.11.0 Update' })).toBeVisible();
   await expect(page.getByText('Overgrowth turns allied Seed Spirits', { exact: false })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'v1.8.0 Update' })).toBeVisible();
   await expect(page.getByText('Magma Explosion opens glowing cracks', { exact: false })).toBeVisible();

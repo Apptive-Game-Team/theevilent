@@ -36,6 +36,34 @@ export const newsAnchorId = (version: string) => version.replace(/\./g, '-');
 
 export const newsReleases: NewsRelease[] = [
   {
+    version: 'v1.11.0',
+    date: '2026-12-28',
+    ko: {
+      title: 'v1.11.0 업데이트',
+      items: [
+        '마법서에서 마법마다 다른 능력치와 발사체 수치를 단위와 함께 확인할 수 있어요.',
+        '불 올챙이와 번개 올챙이의 피해량이 30에서 50으로, 체력이 30에서 150으로 늘었어요.',
+        '불씨 정령 무리와 풀씨 둥지에 필요한 마나가 15에서 10으로 줄었어요.',
+        '유닛이 이동하거나 공격할 때 해당 방향을 바라봐요.',
+        '강한 공격이 적중하면 화면이 흔들리고, 운석이 떨어지면 충격파와 파편이 퍼져요.',
+        '전투 중 게이지를 누르거나 끌어도 표시값이 바뀌지 않아요.',
+        '이번 버전부터 Mac에서는 Apple Silicon을 탑재한 기기만 지원해요.',
+      ],
+    },
+    en: {
+      title: 'v1.11.0 Update',
+      items: [
+        'The spellbook now shows spell-specific stats and projectile values with units.',
+        'Fire and lightning tadpoles now deal 50 damage instead of 30 and have 150 HP, up from 30.',
+        'Ember Spirit Swarm and Seed Nest now cost 10 mana each, down from 15.',
+        'Units now face the direction they move or attack.',
+        'Heavy hits shake the camera. Meteor impacts send out a shockwave and debris.',
+        'Clicking or dragging a battle gauge no longer changes its displayed value.',
+        'Starting with this version, the Mac client requires Apple Silicon.',
+      ],
+    },
+  },
+  {
     version: 'v1.10.0',
     date: '2026-12-21',
     ko: {
